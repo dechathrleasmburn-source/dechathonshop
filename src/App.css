@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Orbitron:wght@400;700&display=swap');
+
+:root {
+  --primary-color: #00bcd4; /* Cyan/Aqua - Accent */
+  --secondary-color: #ff4081; /* Pink/Magenta - Secondary Accent */
+  --bg-dark: #1a1a2e; /* Deep Dark Blue */
+  --card-dark: #2a2a4a; /* Slightly lighter dark for cards */
+  --text-light: #e0e0e0;
+  --text-muted-dark: #888;
+  --border-dark: #3a3a5a;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseBorder {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 188, 212, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(0, 188, 212, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 188, 212, 0);
+  }
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text-light);
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+.container {
+  max-width: 1280px;
+  animation: fadeInScale 0.6s ease-out forwards;
+}
+
+.header-title {
+  font-family: 'Orbitron', sans-serif; 
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+}
+
+.lead {
+  color: var(--text-muted-dark);
+  font-weight: 400;
+}
+
+.card-aesthetic {
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
+  background-color: var(--card-dark);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden; 
+  height: 100%;
+}
+
+.card-aesthetic:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+  border-color: var(--primary-color);
+  animation: pulseBorder 0.8s infinite;
+}
+
+.card-img-top-custom {
+  height: 200px;
+  object-fit: cover;
+  filter: grayscale(80%) brightness(0.8);
+  transition: filter 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.card-aesthetic:hover .card-img-top-custom {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.1);
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-weight: 700;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.card-aesthetic:hover .card-title {
+  color: var(--secondary-color);
+}
+
+.user-info small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--text-muted-dark);
+  transition: color 0.3s ease;
+}
+
+.card-aesthetic:hover .user-info small {
+    color: var(--primary-color);
+}
+
+.product-price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.badge {
+  background-color: rgba(0, 188, 212, 0.2);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  padding: 0.4em 0.8em;
+  font-weight: 600;
+}
+
+.badge-secondary {
+    background-color: rgba(255, 64, 129, 0.2);
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+
+.btn-group .btn {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 6px !important; 
+  margin-right: 0.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.btn-group .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary, .btn-primary:hover, .btn-primary:active {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.3);
+    color: var(--bg-dark) !important;
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 5px rgba(0, 188, 212, 0.4);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color) !important;
+    color: var(--bg-dark) !important;
+}
+
+h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem !important;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.alert-info {
+    background-color: rgba(0, 188, 212, 0.1);
+    border-left: 5px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    animation: fadeInScale 0.5s ease-out forwards;
+}
+
+.centered-row-content {
+    display: flex;
+    justify-content: center;
+}
+
+hr {
+  border-top: 1px solid var(--border-dark);
+}

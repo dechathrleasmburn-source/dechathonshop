@@ -1,0 +1,22 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  
+  background-color: #1a1a2e; /* Dark Blue-Purple Base */
+  background-image: 
+    radial-gradient(at 20% 80%, hsla(245,70%,60%,0.1) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, hsla(280,70%,60%,0.1) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, hsla(260,70%,40%,0.15) 0px, transparent 50%);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #e0e0e0;
+}
+
+#root {
+  min-height: 100vh;
+}
